@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Recruitment & Career Hub | Demustar PIP Semarang</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+
+<div class="logout-overlay" id="logoutOverlay"></div>
+
+<!-- LOGIN SUCCESS POPUP -->
+<div class="login-popup" id="loginPopup">
+    <div class="popup-card glass">
+        <h3>✅ Login Sukses!</h3>
+        <p>Selamat datang,<br><strong id="popupUser"></strong></p>
+        <button id="closePopup">Masuk</button>
+    </div>
+</div>
+
+
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+    <span class="brand">Demustar PIP Semarang</span>
+
+    <div class="nav-actions">
+        <!-- INSTAGRAM -->
+        <a href="https://www.instagram.com/demustar_pipsemarang?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
+           target="_blank"
+           class="ig-btn"
+           title="Instagram Demustar PIP Semarang">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                 fill="currentColor" viewBox="0 0 16 16">
+                <path d="M8 0C5.8 0 5.5.01 4.7.05 3.9.1 3.3.24 2.8.42a4.9 4.9 0 0 0-1.8 1.04A4.9 4.9 0 0 0 .42 2.8C.24 3.3.1 3.9.05 4.7.01 5.5 0 5.8 0 8s.01 2.5.05 3.3c.05.8.19 1.4.37 1.9.22.5.53.94.92 1.33.39.39.83.7 1.33.92.5.18 1.1.32 1.9.37.8.04 1.1.05 3.3.05s2.5-.01 3.3-.05c.8-.05 1.4-.19 1.9-.37a4.9 4.9 0 0 0 1.33-.92c.39-.39.7-.83.92-1.33.18-.5.32-1.1.37-1.9.04-.8.05-1.1.05-3.3s-.01-2.5-.05-3.3c-.05-.8-.19-1.4-.37-1.9a4.9 4.9 0 0 0-.92-1.33A4.9 4.9 0 0 0 13.2.42C12.7.24 12.1.1 11.3.05 10.5.01 10.2 0 8 0z"/>
+                <path d="M8 3.9a4.1 4.1 0 1 0 0 8.2 4.1 4.1 0 0 0 0-8.2zm0 6.8a2.7 2.7 0 1 1 0-5.4 2.7 2.7 0 0 1 0 5.4z"/>
+                <circle cx="12.3" cy="3.7" r=".9"/>
+            </svg>
+        </a>
+
+        <!-- USER DROPDOWN -->
+        <div class="user-dropdown">
+            <button class="user-btn" id="userBtn">
+                <span id="userName"></span> ▾
+            </button>
+
+            <div class="dropdown-menu" id="dropdownMenu">
+                <button id="logoutBtn">Logout</button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+
+
+
+<!-- BACKGROUND BLUR -->
+<div class="bg-blur"></div>
+
+<!-- HERO -->
+<header class="hero">
+    <div class="logo-campus">
+        <img src="https://upload.wikimedia.org/wikipedia/id/thumb/c/ca/Logo_Politeknik_Ilmu_Pelayaran_Semarang.png/250px-Logo_Politeknik_Ilmu_Pelayaran_Semarang.png"
+             alt="Logo PIP Semarang">
+    </div>
+
+    <h1>Recruitment & Career Hub</h1>
+    <p>Menghubungkan Taruna Taruni PIP Semarang dengan Dunia Industri Maritim</p>
+</header>
+
+<!-- ABOUT DEMUSTAR -->
+<section class="about glass">
+    <h2>Tentang Demustar</h2>
+    <p>
+        <strong>Demustar PIP Semarang</strong> adalah organisasi yang berfokus pada pengembangan
+        wawasan karier, kesiapan mental, dan kompetensi taruna taruni
+        dalam menghadapi dunia kerja maritim.
+    </p>
+
+    <div class="grid-3">
+        <div>
+            <h3>Visi</h3>
+            <p>
+                Mewujudkan taruna taruni PIP Semarang yang profesional,
+                berdaya saing, dan siap menghadapi industri maritim nasional
+                maupun internasional.
+            </p>
+        </div>
+        <div>
+            <h3>Misi</h3>
+            <ul>
+                <li>Menyediakan informasi rekrutmen terpercaya</li>
+                <li>Mengenalkan profil perusahaan maritim</li>
+                <li>Membantu persiapan tes dan seleksi</li>
+            </ul>
+        </div>
+        <div>
+            <h3>Tujuan Website</h3>
+            <p>
+                Website ini menjadi pusat informasi rekrutmen dan karier,
+                sehingga taruna taruni dapat mempersiapkan diri secara matang
+                sebelum mengikuti seleksi perusahaan.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- COMPANIES -->
+<section class="companies">
+    <h2>Perusahaan Mitra Rekrutmen</h2>
+    <div class="cards" id="cards"></div>
+</section>
+
+<!-- MODAL DETAIL PERUSAHAAN -->
+<div class="modal" id="modal">
+    <div class="modal-content glass">
+        <button class="close-btn" id="closeModal">✕</button>
+        <div id="modalBody"></div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    © 2026 Demustar PIP Semarang
+</footer>
+
+<!-- SCRIPT (URUTAN WAJIB) -->
+<script src="script.js"></script>
+<script src="auth.js"></script>
+
+<!-- SCRIPT TAMPILKAN USER -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const user = localStorage.getItem("pip_user");
+    const userNameEl = document.getElementById("userName");
+
+    if (user && userNameEl) {
+        userNameEl.textContent = `👤 ${user}`;
+    }
+});
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const user = localStorage.getItem("pip_user");
+    const userNameEl = document.getElementById("userName");
+    const userBtn = document.getElementById("userBtn");
+    const dropdownMenu = document.getElementById("dropdownMenu");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const overlay = document.getElementById("logoutOverlay");
+
+    if (user && userNameEl) {
+        userNameEl.textContent = `👤 ${user}`;
+    }
+
+    // TOGGLE DROPDOWN
+    userBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        dropdownMenu.classList.toggle("active");
+    });
+
+    // CLOSE DROPDOWN ON OUTSIDE CLICK
+    document.addEventListener("click", () => {
+        dropdownMenu.classList.remove("active");
+    });
+
+    // LOGOUT WITH ANIMATION
+    logoutBtn.addEventListener("click", () => {
+        overlay.classList.add("active");
+
+        setTimeout(() => {
+            localStorage.removeItem("pip_logged_in");
+            localStorage.removeItem("pip_user");
+            window.location.href = "login.html";
+        }, 400);
+    });
+});
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const user = localStorage.getItem("pip_user");
+    const loginSuccess = localStorage.getItem("login_success");
+
+    const popup = document.getElementById("loginPopup");
+    const popupUser = document.getElementById("popupUser");
+    const closeBtn = document.getElementById("closePopup");
+
+    // tampilkan nama di navbar
+    const userNameEl = document.getElementById("userName");
+    if (user && userNameEl) {
+        userNameEl.textContent = `👤 ${user}`;
+    }
+
+    // POPUP LOGIN SUKSES (HANYA SEKALI)
+    if (loginSuccess && popup) {
+        popupUser.textContent = user;
+        popup.classList.add("active");
+        localStorage.removeItem("login_success");
+    }
+
+    closeBtn.addEventListener("click", () => {
+        popup.classList.remove("active");
+    });
+});
+</script>
+
+
+
+</body>
+</html>
